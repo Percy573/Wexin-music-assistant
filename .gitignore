@@ -14,6 +14,8 @@ music_mp3/
 
 # ---- 运行时依赖与缓存 ----
 _libs/
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *.pyd
