@@ -63,16 +63,20 @@ flowchart LR
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 1. 获取项目并安装依赖
 
-```bash
-git clone https://github.com/<你的用户名>/Wexin-music-assistant.git
+先选一个放项目的目录（下面以 `D:\projects` 为例），克隆会在该目录下生成 `Wexin-music-assistant\` 文件夹，代码和 `.venv\` 都在里面：
+
+```powershell
+cd D:\projects
+git clone https://github.com/Percy573/Wexin-music-assistant.git
 cd Wexin-music-assistant
 python -m venv .venv
-# Windows
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+依赖装在 `.venv\Lib\site-packages`，不会污染全局 Python，也不会产生需要提交的文件。
 
 ### 2. 配置
 
