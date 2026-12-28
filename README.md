@@ -48,12 +48,12 @@ flowchart LR
 ├── music_download.py     # 音乐下载：oiapi / 酷我 双音源取链，分片并发下载
 ├── flac2mp3.py           # FLAC → MP3 转码（带 ID3 标签，缺失依赖自动拉取）
 ├── movie_tool.py         # 影片搜索：查询第三方 CMS 接口取 m3u8 播放地址
-├── api_key.txt.example   # 配置模板（复制为 api_key.txt 后填写）
+├── api_key.txt           # 配置模板（仓库里是空值，填自己的 Key）
 ├── requirements.txt
 └── .gitignore
 ```
 
-运行时才会生成、**已被 .gitignore 排除**的目录/文件：`music/`、`music_flac/`、`music_mp3/`、`inbox/`、`_libs/`、`api_key.txt`、`weixin_creds.json`、`weixin_creds.json.sync`、`__pycache__/`。
+运行时才会生成、**已被 .gitignore 排除**的目录/文件：`music/`、`music_flac/`、`music_mp3/`、`inbox/`、`_libs/`、`.venv/`、`weixin_creds.json`、`weixin_creds.json.sync`、`__pycache__/`。
 
 ## 📋 环境要求
 
@@ -76,11 +76,7 @@ pip install -r requirements.txt
 
 ### 2. 配置
 
-复制配置模板并填写自己的 Key：
-
-```bash
-copy api_key.txt.example api_key.txt     # Linux/macOS: cp api_key.txt.example api_key.txt
-```
+仓库根目录的 `api_key.txt` 是空模板，直接填入自己的 Key 和 thread_id：
 
 `api_key.txt` 格式（**必须放在项目根目录，且从根目录启动**，`agent.py` 用相对路径读取）：
 
@@ -91,6 +87,8 @@ thread_id: 任意对话线程标识
 
 - 第 1 行：DeepSeek API Key（[控制台获取](https://platform.deepseek.com/api_keys)）
 - 第 2 行：`thread_id`，同一线程共享对话记忆（记忆保存在内存里，服务重启后清空）
+
+> ⚠️ `api_key.txt` 是仓库里被 Git 跟踪的模板文件：填入真实 Key 后**不要提交**，可执行 `git update-index --skip-worktree api_key.txt` 让 Git 忽略本地改动。
 
 可选环境变量（`fast_api.py`）：
 
