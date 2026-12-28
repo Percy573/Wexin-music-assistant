@@ -1,4 +1,4 @@
-# 微信音乐助手 (Wexin-music-assistant)
+# 微信音乐/电影助手
 
 用 **DeepSeek + LangChain Agent + FastAPI + 微信 iLink Bot** 搭的私聊音乐/电影助手：
 在微信里发一句话（歌名、歌手、片名），它就帮你下歌、转码、把音频文件发回聊天窗口，或者回一个影片在线播放地址。
